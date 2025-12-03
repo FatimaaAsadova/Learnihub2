@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses — Learnihub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- HEADER -->
+  <header class="bg-white shadow-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-indigo-600"><a href="index.html" class="hover:text-indigo-700">Learnihub</a></h1>
+      <nav class="flex items-center gap-6">
+        <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+        <a href="courses.html" class="text-gray-700 hover:text-indigo-600 font-medium">Courses</a>
+        <a href="survey.html" class="text-gray-700 hover:text-indigo-600 font-medium">Survey</a>
+        <div class="flex items-center gap-4">
+          <span class="text-gray-600">User: <span id="userEmail" class="font-semibold text-indigo-600"></span></span>
+          <button id="logoutBtn" class="px-6 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition duration-200">Logout</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-12">
+    <!-- Welcome Section -->
+    <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+      <h2 class="text-3xl font-bold text-gray-900 mb-2">Available Courses</h2>
+      <p class="text-gray-600 mt-2">
+        This page is protected and only accessible to authenticated users. You successfully logged in to your account!
+      </p>
+    </div>
+
+    <!-- Search Section -->
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h3 class="text-xl font-bold text-gray-900 mb-4">Search Courses</h3>
+      <div class="flex flex-col md:flex-row gap-4">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by course name or keyword..."
+          class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+        />
+        <select
+          id="categoryFilter"
+          class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+        >
+          <option value="">All Categories</option>
+          <option value="development">Development</option>
+          <option value="design">Design</option>
+          <option value="data">Data & Analytics</option>
+          <option value="marketing">Marketing</option>
+        </select>
+        <button
+          id="clearBtn"
+          class="px-6 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold rounded-lg transition duration-200"
+        >
+          Clear Filters
+        </button>
+      </div>
+      <p id="searchResults" class="text-gray-600 text-sm mt-3">Showing all courses</p>
+    </div>
+
+    <!-- Courses Grid -->
+    <div id="coursesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Course Card 1 -->
+      <div class="course-card bg-white rounded-lg shadow-md hover:shadow-lg transition overflow-hidden" data-category="development">
+        <div class="h-40 bg-gradient-to-br from-indigo-500 to-indigo-600"></div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Web Development</h3>
+          <p class="text-gray-600 text-sm">Learn HTML, CSS, and JavaScript to build modern websites.</p>
+          <button class="mt-4 w-full px-4 py-2 bg-indigo-100 text-indigo-600 rounded-lg hover:bg-indigo-200 transition">
+            Enroll
+          </button>
+        </div>
+      </div>
+
+      <!-- Course Card 2 -->
+      <div class="course-card bg-white rounded-lg shadow-md hover:shadow-lg transition overflow-hidden" data-category="development">
+        <div class="h-40 bg-gradient-to-br from-green-500 to-green-600"></div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Python Programming</h3>
+          <p class="text-gray-600 text-sm">Master Python fundamentals and build powerful applications.</p>
+          <button class="mt-4 w-full px-4 py-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200 transition">
+            Enroll
+          </button>
+        </div>
+      </div>
+
+      <!-- Course Card 3 -->
+      <div class="course-card bg-white rounded-lg shadow-md hover:shadow-lg transition overflow-hidden" data-category="design">
+        <div class="h-40 bg-gradient-to-br from-blue-500 to-blue-600"></div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">UI/UX Design</h3>
+          <p class="text-gray-600 text-sm">Create beautiful and intuitive user interfaces and experiences.</p>
+          <button class="mt-4 w-full px-4 py-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition">
+            Enroll
+          </button>
+        </div>
+      </div>
+
+      <!-- Course Card 4 -->
+      <div class="course-card bg-white rounded-lg shadow-md hover:shadow-lg transition overflow-hidden" data-category="data">
+        <div class="h-40 bg-gradient-to-br from-purple-500 to-purple-600"></div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Data Science</h3>
+          <p class="text-gray-600 text-sm">Learn data analysis, visualization, and machine learning basics.</p>
+          <button class="mt-4 w-full px-4 py-2 bg-purple-100 text-purple-600 rounded-lg hover:bg-purple-200 transition">
+            Enroll
+          </button>
+        </div>
+      </div>
+
+      <!-- Course Card 5 -->
+      <div class="course-card bg-white rounded-lg shadow-md hover:shadow-lg transition overflow-hidden" data-category="development">
+        <div class="h-40 bg-gradient-to-br from-orange-500 to-orange-600"></div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Mobile Development</h3>
+          <p class="text-gray-600 text-sm">Build native and cross-platform mobile applications.</p>
+          <button class="mt-4 w-full px-4 py-2 bg-orange-100 text-orange-600 rounded-lg hover:bg-orange-200 transition">
+            Enroll
+          </button>
+        </div>
+      </div>
+
+      <!-- Course Card 6 -->
+      <div class="course-card bg-white rounded-lg shadow-md hover:shadow-lg transition overflow-hidden" data-category="marketing">
+        <div class="h-40 bg-gradient-to-br from-pink-500 to-pink-600"></div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">Digital Marketing</h3>
+          <p class="text-gray-600 text-sm">Master SEO, social media, and digital marketing strategies.</p>
+          <button class="mt-4 w-full px-4 py-2 bg-pink-100 text-pink-600 rounded-lg hover:bg-pink-200 transition">
+            Enroll
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2025 Learnihub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Load Firebase first, then auth, then main app -->
+  <script type="module" src="/js/firebase.js"></script>
+  <script src="/js/auth.js"></script>
+  <script type="module" src="/js/main.js"></script>
+
+  <script>
+
+    /**
+     * Search and filter courses based on search input and category
+     */
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const clearBtn = document.getElementById('clearBtn');
+    const searchResults = document.getElementById('searchResults');
+    const courseCards = document.querySelectorAll('.course-card');
+
+    /**
+     * Filter courses based on search term and category
+     */
+    function filterCourses() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const selectedCategory = categoryFilter.value;
+      let visibleCount = 0;
+
+      courseCards.forEach(card => {
+        // Get course title and description
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        const description = card.querySelector('p').textContent.toLowerCase();
+        const category = card.getAttribute('data-category');
+
+        // Check if course matches search term and category
+        const matchesSearch = title.includes(searchTerm) || description.includes(searchTerm);
+        const matchesCategory = !selectedCategory || category === selectedCategory;
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      // Update search results message
+      if (visibleCount === 0) {
+        searchResults.textContent = 'No courses found matching your search.';
+      } else {
+        searchResults.textContent = `Showing ${visibleCount} course${visibleCount !== 1 ? 's' : ''}`;
+      }
+    }
+
+    // Listen for search input changes
+    searchInput.addEventListener('input', filterCourses);
+
+    // Listen for category filter changes
+    categoryFilter.addEventListener('change', filterCourses);
+
+    // Clear filters button
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      categoryFilter.value = '';
+      filterCourses();
+    });
+  </script>
+</body>
+</html>

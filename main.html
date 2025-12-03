@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard — Learni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-2xl bg-white rounded-lg shadow p-8">
+      <div class="flex items-center justify-between">
+        <h1 class="text-2xl font-semibold text-gray-800">Dashboard</h1>
+        <button id="logoutBtn" class="py-1 px-3 bg-red-500 text-white rounded-md hover:bg-red-600">Logout</button>
+      </div>
+      <div class="mt-6">
+        <p class="text-gray-700">Signed in as <span id="userEmail" class="font-medium"></span></p>
+        <p class="mt-4 text-gray-600">This is a simple client-side dashboard. Protecting this page relies on browser LocalStorage checks only.</p>
+      </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script>
+      (function(){
+        // Require user to be signed in; redirects to login if not
+        Auth.requireAuth();
+        const user = Auth.getCurrentUser();
+        document.getElementById('userEmail').textContent = user || '';
+        document.getElementById('logoutBtn').addEventListener('click', function(){
+          Auth.logout();
+          window.location.href = 'login.html';
+        });
+      })();
+    </script>
+  </body>
+</html>

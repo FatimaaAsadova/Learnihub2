@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Learnihub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      transition: all 0.3s ease;
+    }
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+    .error-message { color: #dc2626; font-size: 0.875rem; margin-top: 0.5rem; }
+    .success-message { color: #059669; font-size: 0.875rem; margin-top: 0.5rem; }
+  </style>
+</head>
+
+<body class="bg-gray-50">
+
+  <!-- HEADER -->
+  <header class="bg-white shadow-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-bold text-indigo-600"><a href="index.html">Learnihub</a></h1>
+      <nav class="flex items-center gap-6">
+        <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium">Home</a>
+        <a href="courses.html" class="text-gray-700 hover:text-indigo-600 font-medium">Courses</a>
+        <a href="survey.html" class="text-gray-700 hover:text-indigo-600 font-medium">Survey</a>
+        <a href="register.html" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="min-h-screen flex items-center justify-center p-4 bg-gray-50">
+    <div class="w-full max-w-md">
+      <div class="bg-white rounded-lg shadow-lg p-8">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <h1 class="text-3xl font-bold text-gray-900">Welcome Back</h1>
+          <p class="text-gray-600 mt-2">Sign in to your account</p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-5">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+            <input type="email" id="email" placeholder="you@example.com"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-indigo-500" required>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+            <input type="password" id="password" placeholder="Your password"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-indigo-500" required>
+          </div>
+
+          <div id="message" class=""></div>
+
+          <button type="submit"
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-lg transition">
+            Sign In
+          </button>
+        </form>
+
+        <!-- Register link -->
+        <p class="text-center text-gray-600 mt-6">
+          Don't have an account?
+          <a href="register.html" class="text-indigo-600 font-semibold hover:underline">Create one</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2025 Learnihub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Load Firebase first, then auth helper, then run login logic -->
+  <script type="module" src="/js/firebase.js"></script>
+  <script src="/js/auth.js"></script>
+  <script type="module">
+    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const loginForm = document.getElementById("loginForm");
+    const messageDiv = document.getElementById("message");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      messageDiv.textContent = "";
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (!window.auth) {
+        messageDiv.className = "error-message text-center";
+        messageDiv.textContent = 'Auth not initialized. Please ensure firebase.js loaded first.';
+        return;
+      }
+
+      // Use centralized auth instance
+      signInWithEmailAndPassword(window.auth, email, password)
+        .then(() => {
+          messageDiv.className = "success-message text-center";
+          messageDiv.textContent = "Login successful! Redirecting...";
+
+          // redirect to courses after login
+          setTimeout(() => {
+            window.location.href = "courses.html";
+          }, 1000);
+        })
+        .catch((error) => {
+          messageDiv.className = "error-message text-center";
+          messageDiv.textContent = error.message;
+        });
+    });
+  </script>
+</body>
+</html>
